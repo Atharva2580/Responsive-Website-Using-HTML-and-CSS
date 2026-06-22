@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar Here -->
+
+<section class="page">
+    <div class="container">
+
+        <h1>Contact Us</h1>
+
+        <form class="contact-form">
+
+            <input type="text" placeholder="Your Name" required>
+
+            <input type="email" placeholder="Your Email" required>
+
+            <textarea rows="6" placeholder="Your Message"></textarea>
+
+            <button type="submit" class="btn">
+                Send Message
+            </button>
+
+        </form>
+
+    </div>
+</section>
+
+<div class="toast" id="successToast">Message has been sent successfully!!!</div>
+
+<script>
+    const contactForm = document.querySelector('.contact-form');
+    const successToast = document.getElementById('successToast');
+
+    contactForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+        successToast.classList.add('show');
+        setTimeout(() => {
+            successToast.classList.remove('show');
+        }, 3200);
+        contactForm.reset();
+    });
+</script>
+
+</body>
+</html>
